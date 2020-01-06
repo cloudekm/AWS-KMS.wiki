@@ -35,6 +35,38 @@ For a given CMK, no more than 500 grants can specify the same grantee principal.
 AWS KMS throttles API requests at different limits depending on the API operation.  Throttling means that AWS KMS rejects an otherwise valid request because the request exceeds the limit for the number of request per second.
 The following table list each API operation and the point at which AWS KMS throttles requests for that operation:
 
+| API Operation | Requests per second limit | 
+| :---:         | :---:                     |
+| Decrypt, Encrypt, GenerateDataKey, GenerateDataKeyWithoutPlaintext, GenerateRandom, ReEncrypt  | 5500 (shared), 10,000 (shared) only in the following regions: • US East (N. Virginia), us-east-1, • US West (Oregon), us-west-2, • EU (Ireland), eu-west-1 400 (shared) for each custom key store. |
+| CancelKeyDeletion          | 5 |
+| CreateAlias                | 5 |
+| CreateGrant                | 50 |
+| CreateKey                  | 5 |
+| DeleteAlias                | 5 |
+| DeleteImportedKeyMaterial  | 5 |
+| DescribeKey                | 50 |
+| DisableKey                 | 5 |
+| DisableKeyRotation         | 5 |
+| EnableKey                  | 5 |
+| EnableKeyRotation          | 5 |
+| GetKeyPolicy               | 30 |
+| GetKeyRotationStatus       | 30 |
+| GetParametersForImport     | .25 (AWS KMS throttles requests when the rate is more than 1 per 4 seconds) |
+| ImportKeyMaterial          | 5 |
+| ListAliases                | 5 |
+| ListGrants                 | 5 |
+| ListKeyPolicies            | 5 |
+| ListKeys                   | 5 |
+| ListResourceTags           | 5 |
+| ListRetirableGrants        | 5 |
+| PutKeyPolicies             | 5 |
+| RetireGrant                | 15 |
+| RevokeGrant                | 15 |
+| ScheduleKeyDeletion        | 5 |
+| TagResource                | 5 |
+| UntagResource              | 5 |
+| UpdateAlias                | 5 |
+| UpdateKeyDescription       | 5 |
 
 ## Resources
 **AWS KMS Limits:** https://docs.aws.amazon.com/kms/latest/developerguide/limits.html
